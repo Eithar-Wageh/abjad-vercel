@@ -2,376 +2,586 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>أبجد كود | نظام الإدارة</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>أبجد كود | المراجعة النهائية</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#0F2342;--teal:#19A7A8;--gold:#F5A800;--bg:#E6F5F7;--red:#D64545;--green:#2E9E5B;--line:#cfe6ea}
+:root{--g:#13403a;--gd:#0c2b27;--gold:#edb94a;--gold-d:#d9a22f;--cream:#f6f0df;--mint:#e6f0ec;--teal:#2a6a5e;--line:#cfdcd6;--muted:#58716b;--bad:#b3261e;--ok:#1d6b4f;--card:#fffdf7}
 *{box-sizing:border-box}
-body{margin:0;font-family:"Segoe UI",Tahoma,Arial,sans-serif;background:var(--bg);color:var(--navy);font-size:16px}
-header{background:var(--navy);color:#fff;padding:12px 16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-header h1{margin:0;font-size:20px}
-header h1 span{color:var(--teal)}
-.sel{display:flex;gap:8px;flex-wrap:wrap}
-.pill{border:2px solid var(--teal);background:transparent;color:#fff;padding:8px 14px;border-radius:20px;cursor:pointer;font:inherit;font-size:14px}
-.pill.on{background:var(--teal)}
-nav{display:flex;overflow-x:auto;background:#fff;border-bottom:3px solid var(--line)}
-nav button{flex:1;min-width:90px;padding:12px 8px;border:0;background:none;font:inherit;font-weight:700;color:var(--navy);cursor:pointer;border-bottom:4px solid transparent;margin-bottom:-3px}
-nav button.on{border-bottom-color:var(--gold);color:var(--teal)}
-main{max-width:760px;margin:0 auto;padding:14px}
-.card{background:#fff;border-radius:12px;padding:14px;margin-bottom:12px;border:1px solid var(--line)}
-.card h3{margin:0 0 10px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-.stat{background:var(--bg);border-radius:10px;padding:10px;text-align:center}
-.stat b{display:block;font-size:22px;color:var(--teal)}
-.stat small{font-size:12px}
-.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-bottom:1px solid var(--line)}
-.row:last-child{border-bottom:0}
-.nm{font-weight:600;flex:1}
-.nm small{display:block;font-weight:400;opacity:.7}
-input,button.act{font:inherit}
-input[type=text],input[type=tel],input[type=number],input[type=date]{padding:9px;border:2px solid var(--line);border-radius:8px;width:100%;color:var(--navy);background:#fff}
-.add{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
-.add input{flex:1;min-width:130px}
-.btn{background:var(--teal);color:#fff;border:0;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:700}
-.btn.gold{background:var(--gold);color:var(--navy)}
-.btn.red{background:var(--red)}
-.btn.ghost{background:#fff;color:var(--navy);border:2px solid var(--line)}
-.tg{display:flex;gap:6px}
-.tg button{border:2px solid var(--line);background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer;font:inherit;font-weight:700;color:var(--navy)}
-.tg button.p.on{background:var(--green);border-color:var(--green);color:#fff}
-.tg button.a.on{background:var(--red);border-color:var(--red);color:#fff}
-.paid{background:var(--green);color:#fff;border:0}
-.unpaid{background:#fff;border:2px solid var(--red);color:var(--red)}
-.bar{height:10px;background:var(--line);border-radius:6px;overflow:hidden;margin-top:4px}
-.bar i{display:block;height:100%;background:var(--teal)}
-.empty{text-align:center;opacity:.7;padding:16px}
-details{border:1px solid var(--line);border-radius:10px;margin-bottom:8px;padding:0 10px}
-summary{padding:10px 0;font-weight:700;cursor:pointer}
-.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
-.chk{width:24px;height:24px;accent-color:var(--teal)}
-.warn{color:var(--red);font-weight:700}
+html{scroll-padding-top:12px}
+body{margin:0;background:var(--cream);color:var(--g);font-family:'Tajawal',Tahoma,sans-serif;line-height:1.85;font-size:16px}
+header{background:var(--g);color:var(--cream);position:relative;overflow:hidden}
+header .in{max-width:780px;margin:0 auto;padding:18px 16px 16px;display:flex;align-items:center;gap:14px;position:relative;z-index:1}
+header img{width:58px;height:auto;flex:none}
+header h1{margin:0;font-size:1.35rem;font-weight:800;line-height:1.3}
+header p{margin:2px 0 0;color:var(--gold);font-weight:500;font-size:.95rem}
+header .ltr{position:absolute;inset:0;pointer-events:none;color:#fff;opacity:.05;font-weight:800;font-size:64px;line-height:1}
+header .ltr span{position:absolute}
+.bar{height:6px;background:var(--gold)}
+.wrap{max-width:780px;margin:0 auto;padding:12px 16px 40px}
+h2{font-size:1.2rem;margin:0 0 8px;font-weight:800}
+h3{font-size:1.05rem;margin:14px 0 4px;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:14px 0}
+.muted{color:var(--muted);font-size:.92rem}
+label{display:block;font-weight:700;margin:12px 0 4px}
+input[type=text],input[type=password],input[type=number],textarea,select{width:100%;font:inherit;padding:10px 12px;border:1.5px solid var(--line);border-radius:8px;background:#fff;color:var(--g)}
+textarea{min-height:110px;resize:vertical}
+button{font:inherit;font-weight:800;background:var(--gold);color:var(--gd);border:0;border-radius:8px;padding:10px 20px;cursor:pointer}
+button:hover{background:var(--gold-d)}
+button.ghost{background:transparent;color:var(--g);border:1.5px solid var(--g)}
+button.ghost:hover{background:var(--mint)}
+button.danger{background:transparent;color:var(--bad);border:1.5px solid var(--bad);padding:4px 12px;font-weight:700}
+button:disabled{opacity:.55;cursor:wait}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 12px;border:1.5px solid var(--line);border-radius:8px;margin:7px 0;cursor:pointer;background:#fff}
+.opt:has(input:checked){border-color:var(--g);background:var(--mint)}
+.opt input{margin-top:7px;accent-color:var(--g)}
+.q{font-weight:700}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end}.row>*{flex:1;min-width:130px}
+.seg{display:flex;gap:10px}.seg .opt{flex:1;margin:4px 0}
+.score{font-size:2.4rem;font-weight:800}
+.code{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:1.7rem;letter-spacing:4px;background:var(--g);color:var(--gold);padding:10px;text-align:center;border-radius:10px;direction:ltr;margin:8px 0}
+.err{color:var(--bad);font-weight:700;margin-top:8px}
+.tag{display:inline-block;padding:0 10px;border-radius:99px;font-size:.8rem;font-weight:700;background:var(--mint);color:var(--teal)}
+.tag.published{background:#d7efe3;color:var(--ok)}.tag.manual{background:#f9d9d6;color:var(--bad)}.tag.pending,.tag.reviewed{background:#fbe9bd;color:#7a5200}
+.link{direction:ltr;text-align:left;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.ans{background:var(--mint);border-right:4px solid var(--teal);padding:6px 12px;margin:6px 0;white-space:pre-wrap;border-radius:4px}
+.ev{font-size:.85rem;color:var(--muted);border-right:3px solid var(--gold);padding-right:8px;margin-top:4px}
+input.g{width:84px;display:inline-block;padding:4px 8px}
+.unit{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px;margin:10px 0;background:#fff}
+.unit>b{display:flex;gap:8px;align-items:center}
+.les{display:flex;gap:8px;align-items:flex-start;padding:3px 0 3px 0;font-weight:500}
+.les input,.unit input{accent-color:var(--g);margin-top:7px}
+.tabs{display:flex;gap:8px;margin:14px 0 0}
+.tabs button{background:transparent;border:1.5px solid var(--g);color:var(--g)}
+.tabs button.on{background:var(--g);color:var(--cream)}
+.chips{display:flex;gap:6px;flex-wrap:wrap}
+.chip{background:#fff;color:var(--g);border:1.5px solid var(--line);padding:3px 12px;font-weight:700;font-size:.85rem}
+.chip.on{background:var(--g);color:var(--cream);border-color:var(--g)}
+.srow{display:grid;grid-template-columns:1.4fr 1fr auto;gap:10px;align-items:center;width:100%;text-align:right;background:var(--card);color:var(--g);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:6px 0;font-weight:500}
+.srow:hover{background:var(--mint)}
+@media(max-width:520px){.srow{grid-template-columns:1fr auto}.srow>span:nth-child(2){grid-column:1/3;order:3}}
+.tabs{flex-wrap:wrap}
+button{min-height:44px}
+.opt{padding:12px 14px;min-height:48px}
+.opt input{width:22px;height:22px;margin-top:4px;flex:none}
+.dock{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:10px;background:var(--cream);border-top:2px solid var(--gold);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:12px;z-index:4}
+.dock button{flex:none}
+@media(max-width:520px){.wrap{padding:10px 12px 24px}.card{padding:14px 12px}.score{font-size:2rem}.code{font-size:1.4rem;letter-spacing:3px}}
+.mxw{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+.mx{border-collapse:collapse;width:100%;font-size:.9rem}
+.mx th,.mx td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:center;white-space:nowrap}
+.mx th{background:var(--g);color:var(--cream);position:sticky;top:0}
+.mx td:first-child,.mx th:first-child{text-align:right;position:sticky;right:0;background:var(--card);min-width:130px}
+.mx th:first-child{background:var(--g)}
+.mx tbody tr{cursor:pointer}.mx tbody tr:hover td{background:var(--mint)}
+.hide{display:none}
+summary{cursor:pointer}
+@media(max-width:520px){.seg{flex-direction:column;gap:0}header h1{font-size:1.15rem}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.tnav{position:sticky;top:0;z-index:6;display:flex;gap:8px;flex-wrap:wrap;background:var(--cream);padding:10px 0;border-bottom:1px solid var(--line);margin-bottom:8px}
+.tnav button{background:transparent;color:var(--g);border:1.5px solid var(--g);padding:6px 14px}
+.tnav button.on{background:var(--g);color:var(--cream)}
+.rules{margin:0;padding-right:20px}.rules li{margin:4px 0}
+
+input[type=datetime-local]{min-width:0;max-width:100%;width:100%}
+.tnav button{padding:6px 12px}
 </style>
 </head>
 <body>
 <header>
-  <h1>أبجد <span>كود</span> | Abjad Code <small style="font-size:11px;opacity:.7">v3</small></h1>
-  <div class="sel">
-    <button class="pill" data-g="1">أولى ثانوي</button>
-    <button class="pill" data-g="2">تانية ثانوي</button>
-    <button class="pill" data-g="3">فرونت إند</button>
-    <button class="pill" data-m="11">نوفمبر 11</button>
-    <button class="pill" data-m="12">ديسمبر 12</button>
+  <div class="ltr" aria-hidden="true"><span style="top:6px;left:8%">أ</span><span style="top:30px;left:30%">ب</span><span style="top:2px;left:52%">ج</span><span style="top:34px;left:72%">د</span><span style="top:8px;left:90%">ه</span></div>
+  <div class="in">
+    <img src="data:image/png;base64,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" alt="شعار أبجد كود">
+    <div><h1>أبجد كود | المراجعة النهائية</h1><p>من أول حرف... لحد أول برنامج</p></div>
   </div>
 </header>
-<nav>
-  <button data-t="dash">الداشبورد</button>
-  <button data-t="stu">الطلاب</button>
-  <button data-t="att">الحضور</button>
-  <button data-t="pay">الدفع</button>
-  <button data-t="task">التاسكات</button>
-</nav>
-<div id="st" style="text-align:center;font-size:13px;padding:5px;background:#fff3d6">بيتم الاتصال بالمزامنة...</div>
-<main id="app"></main>
-
+<div class="bar"></div>
+<div class="wrap" id="app"></div>
 <script>
-(function(){ var e = document.getElementById('st'); if (e) e.textContent = 'الصفحة شغالة — بيتم الاتصال بالمزامنة...'; })();
-window.addEventListener('error', function(ev){ var e = document.getElementById('st'); if (e) { e.textContent = 'خطأ: ' + ev.message; e.style.background = '#fde8e8'; } });
-const KEY = 'abjad_code_v1';
-const YEAR = 2026;
-const GN = {'1':'أولى ثانوي','2':'تانية ثانوي','3':'كورس فرونت إند'};
-const MODE = {'1':'s','2':'s','3':'m'}; // s = دفع بالحصة، m = دفع بالشهر
-const MN = {'11':'نوفمبر','12':'ديسمبر'};
-let db = {students:[], att:{}, sp:{}, mp:{}, tasks:[], done:{}, price:{'1':0,'2':0,'3':0}};
-let S = {g:'1', m:'11', t:'dash', date:YEAR+'-11-01', arm:null};
+const API_URL = 'https://script.google.com/macros/s/AKfycbxBl03E-bDUkDeJenUylsjihn17bamdhK1afEJRl36WGhZhG_1viYBL9Voxn8lwRGXFpg/exec';
+const QS = new URLSearchParams(location.search);
+const EXAM_ID = (QS.get('exam') || '').replace(/[^A-Za-z0-9]/g, '');
+const G = (QS.get('g') || '').replace(/[^A-Za-z0-9]/g, '');
+const IS_T = QS.get('page') === 'teacher';
+const app = document.getElementById('app');
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+const busy = (b, on, t) => { b.disabled = on; if (t) b.textContent = t; };
+const fr = (a, b) => '<span dir="ltr">' + a + ' / ' + b + '</span>';
+async function api(fn, ...args) {
+  let r, j;
+  try { r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ fn: fn, args: args }) }); }
+  catch (e) { throw new Error('تعذر الاتصال بالإنترنت. تأكد من الاتصال وحاول مرة أخرى'); }
+  try { j = await r.json(); } catch (e) { throw new Error('رد غير مفهوم من الخادم، حاول مرة أخرى'); }
+  if (!j.ok) throw new Error(j.error || 'حدث خطأ');
+  return j.data;
+}
 
-const PARTS = ['students','att','sp','mp','tasks','done','price'];
-let DB = null, chain = Promise.resolve();
-const dirty = new Set();
-try { const x = localStorage.getItem(KEY); if (x) db = Object.assign(db, JSON.parse(x)); } catch(e) {}
-function setSt(t, bad){ const e = document.getElementById('st'); if (e) { e.textContent = t; e.style.background = bad ? '#fde8e8' : '#e3f6ea'; } }
-function sure(key){
-  if (S.arm === key) { S.arm = null; return true; }
-  S.arm = key; render();
-  setTimeout(() => { if (S.arm === key) { S.arm = null; render(); } }, 3000);
-  return false;
+/* ================= الطالب ================= */
+const LS = {
+  get: k => { try { return localStorage.getItem(k); } catch (e) { return null; } },
+  set: (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} },
+  del: k => { try { localStorage.removeItem(k); } catch (e) {} }
+};
+const kCode = 'abjad_' + EXAM_ID, kAtt = 'abjad_att_' + EXAM_ID;
+const loading = () => { app.innerHTML = '<div class="card muted">جاري التحميل…</div>'; };
+
+async function studentStart() {
+  loading();
+  const saved = LS.get(kCode);
+  if (saved) { try { showResult(await api('getResult', saved, EXAM_ID)); return; } catch (e) { if (/الكود|يخص/.test(e.message)) LS.del(kCode); else return netErr(e); } }
+  const att = LS.get(kAtt);
+  if (att) {
+    try { renderExam(await api('resumeExam', att)); return; }
+    catch (e) { if (/تم التسليم|غير موجودة/.test(e.message)) LS.del(kAtt); else return netErr(e); }
+  }
+  try { renderIntro(await api('getExamInfo', EXAM_ID, G)); }
+  catch (e) { app.innerHTML = '<div class="card err">' + esc(e.message) + '</div>' + lookupBox(true); bindLookup(); }
 }
-let PIN = '';
-try { PIN = localStorage.getItem('abjad_pin') || ''; } catch(e) {}
-let askedPin = false;
-function askPin() {
-  if (askedPin) return; askedPin = true;
-  const v = prompt('اكتبي كود الدخول:');
-  askedPin = false;
-  if (v) { PIN = v.trim(); try { localStorage.setItem('abjad_pin', PIN); } catch(e) {} poll(); }
-  else setSt('محتاج كود الدخول عشان يتزامن — حدّثي الصفحة', true);
+function netErr(e) { app.innerHTML = '<div class="card err">' + esc(e.message) + '</div><button id="rt">إعادة المحاولة</button>'; $('rt').onclick = studentStart; }
+
+function lookupBox(open) {
+  return '<details class="card"' + (open ? ' open' : '') + '><summary><b>سلّمت من قبل؟ اعرض نتيجتك</b></summary><label for="rc">اكتب الكود</label>' +
+    '<div class="row"><input type="text" id="rc" style="direction:ltr;text-transform:uppercase"><button id="rb" class="ghost" style="flex:0">عرض</button></div><div id="rr" class="err"></div></details>';
 }
-function api(body) {
-  return fetch('/api/data', {method: body ? 'POST' : 'GET', headers: {'content-type': 'application/json', 'x-pin': PIN}, body: body ? JSON.stringify(body) : undefined})
-    .then(r => { if (r.status === 401) { askPin(); throw {code: 'pin'}; } if (!r.ok) throw {code: r.status}; return r.json(); });
+function bindLookup() {
+  $('rb').onclick = async () => {
+    $('rr').textContent = '';
+    try { const c = $('rc').value.trim().toUpperCase(); const r = await api('getResult', c, EXAM_ID); if (EXAM_ID) LS.set(kCode, c); showResult(r); }
+    catch (e) { $('rr').textContent = e.message; }
+  };
 }
-function save(...parts){
-  try { localStorage.setItem(KEY, JSON.stringify(db)); } catch(e) {}
-  (parts.length ? parts : PARTS).forEach(p => {
-    dirty.add(p);
-    chain = chain.then(() => api({part: p, value: db[p]})).then(() => { dirty.delete(p); setSt('متزامن ✓'); })
-      .catch(e => { dirty.delete(p); if (!(e && e.code === 'pin')) setSt('تعذّر الحفظ أونلاين (' + ((e && e.code) || '') + ') — الشغل محفوظ على الجهاز', true); });
+
+function renderIntro(info) {
+  const dur = info.duration ? 'مدة الامتحان <b>' + info.duration + ' دقيقة</b>، يبدأ العدّاد من لحظة الضغط على "ابدأ الامتحان" ولا يتوقف.' : 'لا يوجد وقت محدد للتسليم.';
+  app.innerHTML = '<h2 style="margin-top:14px">' + esc(info.title) + '</h2><span class="tag">' + (info.grade === '2' ? 'تانية ثانوي' : 'أولى ثانوي') + '</span> ' + (info.group ? '<span class="tag">' + esc(info.group) + '</span>' : '') +
+    '<div class="card"><ul class="rules"><li>' + info.mcqN + ' سؤال اختياري و' + info.essayN + ' سؤال مقالي.</li><li>' + dur + '</li>' +
+    '<li>درجة الاختياري تظهر فور التسليم، ودرجة المقالي بعد مراجعة المعلمة.</li><li>تجد نتيجتك وإجاباتك لاحقًا على نفس الرابط.</li></ul></div>' +
+    lookupBox(false) +
+    '<div class="card"><label for="nm">الاسم بالكامل</label><input type="text" id="nm" autocomplete="name">' +
+    '<label>طريقة الحضور</label><div class="seg"><label class="opt"><input type="radio" name="mode" value="online" checked><span>أونلاين</span></label>' +
+    '<label class="opt"><input type="radio" name="mode" value="offline"><span>أوفلاين (في سنتر)</span></label></div>' +
+    '<div id="pl" class="hide"><label for="pc">اسم السنتر أو المكان</label><input type="text" id="pc"></div></div>' +
+    '<button id="go" style="width:100%">ابدأ الامتحان</button><div id="msg" class="err"></div>';
+  bindLookup();
+  document.querySelectorAll('input[name=mode]').forEach(r => r.onchange = () => $('pl').classList.toggle('hide', document.querySelector('input[name=mode]:checked').value !== 'offline'));
+  $('go').onclick = async () => {
+    const name = $('nm').value.trim(), mode = document.querySelector('input[name=mode]:checked').value, place = $('pc').value.trim();
+    if (!name) { $('msg').textContent = 'اكتب اسمك أولًا'; $('nm').focus(); return; }
+    if (mode === 'offline' && !place) { $('msg').textContent = 'اكتب اسم السنتر أو المكان'; $('pc').focus(); return; }
+    if (info.duration && !confirm('سيبدأ العدّاد الآن (' + info.duration + ' دقيقة). هل أنت مستعد؟')) return;
+    busy($('go'), true, 'جاري البدء…');
+    try { const p = await api('startExam', EXAM_ID, G, name, mode, place); LS.set(kAtt, p.attemptId); renderExam(p); }
+    catch (e) { busy($('go'), false, 'ابدأ الامتحان'); $('msg').textContent = e.message; }
+  };
+}
+
+function renderExam(p) {
+  const kAns = 'abjad_ans_' + p.attemptId;
+  let sv = {}; try { sv = JSON.parse(LS.get(kAns) || '{}'); } catch (e) {}
+  let h = '<h2 style="margin-top:14px">' + esc(p.title) + '</h2><div class="muted">' + (p.grade === '2' ? 'تانية ثانوي' : 'أولى ثانوي') + ' · الطالب: <b>' + esc(p.name) + '</b></div>';
+  if (p.deadline) h += '<div id="tm" class="card" style="position:sticky;top:0;z-index:5;font-weight:800;text-align:center"></div>';
+  p.mcq.forEach((q, i) => {
+    h += '<div class="card"><div class="q">' + (i + 1) + '. ' + esc(q.q) + '</div>';
+    q.options.forEach((o, j) => { h += '<label class="opt"><input type="radio" name="m' + i + '" value="' + j + '"' + (sv.m && +sv.m[i] === j ? ' checked' : '') + '><span>' + esc(o) + '</span></label>'; });
+    h += '</div>';
+  });
+  p.essay.forEach((q, i) => {
+    h += '<div class="card"><div class="q">سؤال مقالي ' + (i + 1) + ' (' + q.points + ' درجة): ' + esc(q.q) + '</div>' +
+      '<textarea id="e' + i + '" aria-label="إجابة السؤال المقالي ' + (i + 1) + '">' + esc((sv.e || [])[i] || '') + '</textarea></div>';
+  });
+  h += '<div id="msg" class="err"></div><div class="dock"><span id="prog" class="muted"></span><button id="send">تسليم الإجابات</button></div>';
+  app.innerHTML = h;
+  const collect = () => ({
+    m: p.mcq.map((_, i) => { const r = document.querySelector('input[name=m' + i + ']:checked'); return r ? +r.value : -1; }),
+    e: p.essay.map((_, i) => $('e' + i).value)
+  });
+  const upd = () => { const c = collect(); LS.set(kAns, JSON.stringify(c)); const n = c.m.filter(x => x > -1).length + c.e.filter(x => x.trim()).length; $('prog').textContent = 'أجبت عن ' + n + ' من ' + (p.mcq.length + p.essay.length); };
+  app.oninput = app.onchange = upd; upd();
+  let iv;
+  const doSend = async auto => {
+    const c = collect();
+    if (!auto && c.m.indexOf(-1) > -1 && !confirm('في أسئلة اختيارية لم تُجب عنها. هل تريد التسليم رغم ذلك؟')) return;
+    clearInterval(iv);
+    busy($('send'), true, p.essay.length ? 'جاري التسليم…' : 'جاري التسليم…');
+    try {
+      const r = await api('submitExam', p.attemptId, c.m, c.e);
+      LS.set(kCode, r.code); LS.del(kAtt); LS.del(kAns); app.oninput = app.onchange = null;
+      showResult(await api('getResult', r.code, EXAM_ID));
+    } catch (er) {
+      busy($('send'), false, 'تسليم الإجابات'); $('msg').textContent = er.message + ' (إجاباتك محفوظة على جهازك، اضغط تسليم مرة أخرى)';
+      if (/تم التسليم/.test(er.message)) { LS.del(kAtt); }
+    }
+  };
+  $('send').onclick = () => doSend(false);
+  if (p.deadline) {
+    const off = p.now - Date.now();
+    const tick = () => {
+      if (!$('tm')) { clearInterval(iv); return; }
+      const left = Math.max(0, Math.floor((p.deadline - (Date.now() + off)) / 1000));
+      $('tm').innerHTML = left > 0 ? 'الوقت المتبقي: <span dir="ltr">' + Math.floor(left / 3600) + ':' + String(Math.floor((left % 3600) / 60)).padStart(2, '0') + ':' + String(left % 60).padStart(2, '0') + '</span>' : 'انتهى الوقت';
+      $('tm').style.background = left < 300 ? '#f9d9d6' : 'var(--card)';
+      if (left === 0) { clearInterval(iv); $('msg').textContent = 'انتهى الوقت، جاري التسليم تلقائيًا…'; doSend(true); }
+    };
+    iv = setInterval(tick, 1000); tick();
+  }
+}
+
+function showResult(r) {
+  window.scrollTo(0, 0);
+  let h = '<div class="card"><h2>' + esc(r.name) + (r.title ? ' — ' + esc(r.title) : '') + '</h2><div class="muted">كودك (احتفظ به)</div><div class="code">' + esc(r.code) + '</div>' +
+    '<p>درجة الاختياري: <b>' + fr(r.mcqScore, r.mcqTotal) + '</b></p>';
+  if (r.published) {
+    h += '<p>درجة المقالي: <b>' + fr(r.essayScore, r.essayTotal) + '</b></p><div class="muted">الدرجة النهائية</div><div class="score">' +
+      fr(r.mcqScore + r.essayScore, r.mcqTotal + r.essayTotal) + '</div>' + (r.comment ? '<p>ملاحظة المعلمة: ' + esc(r.comment) + '</p>' : '');
+  } else {
+    h += '<p class="muted">درجة المقالي قيد مراجعة المعلمة. افتح نفس الرابط لاحقًا لترى نتيجتك النهائية وإجاباتك مع الإجابات الصحيحة.</p><button id="rf" class="ghost">تحديث</button>';
+  }
+  h += '</div>';
+  if (r.published) {
+    const L = 'أبجد';
+    (r.mcqReview || []).forEach((q, i) => {
+      const ok = q.chosen === q.answer;
+      h += '<div class="card"><div class="q">' + (i + 1) + '. ' + esc(q.q) + ' <span class="tag ' + (ok ? 'published' : 'manual') + '">' + (ok ? 'صحيحة' : (q.chosen < 0 ? 'بدون إجابة' : 'خاطئة')) + '</span></div>';
+      q.options.forEach((o, j) => {
+        const good = j === q.answer, mine = j === q.chosen;
+        h += '<div style="padding:3px 0;' + (good ? 'font-weight:800;color:var(--ok)' : (mine ? 'font-weight:800;color:var(--bad)' : '')) + '">' + L[j] + ') ' + esc(o) +
+          (good ? ' ✓ الإجابة الصحيحة' : '') + (mine && !good ? ' ✗ إجابتك' : '') + (mine && good ? ' (إجابتك)' : '') + '</div>';
+      });
+      if (q.why) h += '<div class="ev">' + esc(q.why) + '</div>';
+      if (q.solution) h += '<div class="ev">الحل: ' + esc(q.solution) + '</div>';
+      h += '</div>';
+    });
+    (r.essayReview || []).forEach((q, i) => {
+      h += '<div class="card"><div class="q">مقالي ' + (i + 1) + ': ' + esc(q.q) + ' <span class="tag">' + fr(q.score, q.max) + '</span></div>' +
+        '<div class="muted" style="margin-top:8px">إجابتك</div><div class="ans">' + esc(q.student || '(لا إجابة)') + '</div>' +
+        '<div class="muted">الإجابة النموذجية</div><div class="ans" style="border-right-color:var(--gold);background:#fbf3dc">' + esc(q.model) + '</div>' +
+        (q.feedback ? '<div class="ev">' + esc(q.feedback) + '</div>' : '') + '</div>';
+    });
+  }
+  if (EXAM_ID && r.mode === 'offline') h += '<div class="card"><p class="muted">هذا الزر لمن يستخدم جهازًا مشتركًا في السنتر: يمسح نتيجتك من الجهاز فقط (درجتك محفوظة) ليستخدمه الطالب التالي.</p><button class="ghost" id="nw">تسليم طالب آخر من هذا الجهاز</button></div>';
+  app.innerHTML = h;
+  if ($('rf')) $('rf').onclick = async () => { $('rf').disabled = true; try { showResult(await api('getResult', r.code, EXAM_ID)); } catch (e) { $('rf').disabled = false; alert(e.message); } };
+  if ($('nw')) $('nw').onclick = () => { if (confirm('سيتم إخفاء هذه الصفحة من هذا الجهاز فقط، ودرجتك محفوظة ويمكنك رؤيتها بكودك. تأكد أنك حفظت الكود. متابعة؟')) { LS.del(kCode); studentStart(); } };
+}
+
+
+/* ================= المعلمة ================= */
+let PASS = LS.get('abjad_pw') || '';
+const GN = { '1': 'أولى ثانوي', '2': 'تانية ثانوي' };
+let GRADE = LS.get('abjad_grade') === '2' ? '2' : '1';
+const gradeBar = () => '<div class="seg" style="margin:8px 0">' + ['1', '2'].map(g => '<button style="flex:1" class="' + (GRADE === g ? '' : 'ghost') + '" data-gr="' + g + '">' + GN[g] + '</button>').join('') + '</div>';
+let LESSONS_CACHE = {}, CUR = null, SUBLIST = [], FILTER = 'all', QUERY = '', GROUPF = '', STU = null, SQ = '';
+const fmtT = ms => ms ? new Date(ms).toLocaleString('ar-EG', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+const toVal = ms => ms ? new Date(ms - new Date(ms).getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+const fromVal = v => v ? new Date(v).getTime() : 0;
+const base = () => location.origin + location.pathname;
+const T = p => { if (location.hash === '#' + p) route(); else location.hash = p; };
+const STAT = { published: 'منشور', reviewed: 'تمت المراجعة', pending: 'جاهز للمراجعة', manual: 'يحتاج تصحيحًا يدويًا', ungraded: 'بانتظار التصحيح الآلي' };
+const aiTotal = s => (s.grades || []).reduce((a, g) => a + (+g.score || 0), 0);
+const nrm = s => String(s || '').replace(/[\u064B-\u0652\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').replace(/ة/g, 'ه').replace(/\s+/g, ' ').trim().toLowerCase();
+const pctTag = (p, partial) => p === null || p === undefined ? '<span class="muted">—</span>' : '<span class="tag ' + (p >= 85 ? 'published' : (p >= 50 ? 'pending' : 'manual')) + '">' + p + '%' + (partial ? '*' : '') + '</span>';
+
+async function tapi(fn, ...a) {
+  try { return await api(fn, PASS, ...a); }
+  catch (e) { if (/كلمة السر/.test(e.message)) { PASS = ''; LS.del('abjad_pw'); teacherLogin(e.message); } throw e; }
+}
+function logout() { PASS = ''; LS.del('abjad_pw'); teacherLogin(); }
+
+function teacherLogin(msg) {
+  app.innerHTML = '<div class="card"><h2>لوحة المعلمة</h2><label for="pw">كلمة السر</label><input type="password" id="pw" autocomplete="current-password">' +
+    '<label class="les" style="margin-top:10px"><input type="checkbox" id="rm" checked><span>تذكرني على هذا الجهاز</span></label>' +
+    '<button id="lg" style="margin-top:12px">دخول</button><div id="msg" class="err">' + esc(msg || '') + '</div></div>';
+  const go = async () => {
+    const p = $('pw').value; busy($('lg'), true, 'جاري الدخول…');
+    try { await api('login', p); PASS = p; if ($('rm').checked) LS.set('abjad_pw', p); route(); }
+    catch (e) { busy($('lg'), false, 'دخول'); $('msg').textContent = e.message; }
+  };
+  $('lg').onclick = go; $('pw').onkeydown = e => { if (e.key === 'Enter') go(); };
+}
+
+function shell(active, html) {
+  app.innerHTML = '<div class="tnav"><button data-h="/exams" class="' + (active === 'exams' ? 'on' : '') + '">امتحاناتي</button><button data-h="/students" class="' + (active === 'students' ? 'on' : '') + '">الطلاب</button>' +
+    '<button data-h="/new" class="' + (active === 'new' ? 'on' : '') + '">+ امتحان جديد</button><button data-h="out" class="ghost" style="margin-right:auto">خروج</button></div>' + html;
+  app.querySelectorAll('.tnav [data-h]').forEach(b => b.onclick = () => b.dataset.h === 'out' ? logout() : T(b.dataset.h));
+  app.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { GRADE = b.dataset.gr; LS.set('abjad_grade', GRADE); route(); });
+}
+const shellLoading = a => shell(a, '<div class="card muted">جاري التحميل…</div>');
+const shellErr = (a, e) => shell(a, '<div class="card err">' + esc(e.message) + '</div>');
+
+async function route() {
+  if (!PASS) return teacherLogin();
+  const p = (location.hash || '#/exams').slice(2).split('/');
+  const [a, b, c, d] = p;
+  try {
+    if (a === 'new') return await viewNew();
+    if (a === 'students') return await viewStudents();
+    if (a === 'student') return await viewStudent(decodeURIComponent(b || ''));
+    if (a === 'exam') return await viewExam(b, c || 's', d);
+    return await viewExams();
+  } catch (e) { if (!/كلمة السر/.test(e.message)) shellErr(a || 'exams', e); }
+}
+window.addEventListener('hashchange', () => { if (IS_T) route(); });
+
+/* ---- قائمة الامتحانات ---- */
+async function viewExams() {
+  shellLoading('exams');
+  const allX = await tapi('listExams');
+  const xs = allX.filter(x => x.grade === GRADE);
+  const otherTodo = allX.filter(x => x.grade !== GRADE).reduce((a, x) => a + x.todo, 0);
+  const todo = xs.reduce((a, x) => a + x.todo, 0);
+  let h = todo ? '<div class="card" style="border-color:var(--gold);background:#fbf3dc"><b>يحتاج انتباهك:</b> ' + todo + ' تسليم بانتظار المراجعة أو النشر.</div>' : '';
+  if (!xs.length) h += '<div class="card">لا توجد امتحانات بعد. اضغطي "+ امتحان جديد".</div>';
+  xs.forEach(x => {
+    const now = Date.now();
+    let st = x.active ? 'مفتوح' : 'مغلق', cls = x.active ? 'published' : '';
+    if (x.active && x.closeAt && now > x.closeAt) { st = 'انتهى وقت فتحه'; cls = 'manual'; }
+    else if (x.active && x.openAt && now < x.openAt) { st = 'لم يبدأ'; cls = 'pending'; }
+    h += '<div class="card"><div class="row" style="align-items:center"><div><b>' + esc(x.title) + '</b> <span class="tag ' + cls + '">' + st + '</span>' +
+      '<div class="muted">' + x.mcq + ' اختياري · ' + x.essay + ' مقالي' + (x.duration ? ' · ' + x.duration + ' دقيقة' : '') + (x.sessions ? ' · ' + x.sessions + ' مجموعات' : '') + '</div>' +
+      (x.groups.length && x.sessions ? '<div class="muted">' + x.groups.map(g => esc(g.name) + ': ' + g.count).join(' · ') + '</div>' : '') + '<div class="muted">' + x.total + ' تسليم' + (x.todo ? ' · <b style="color:var(--bad)">' + x.todo + ' يحتاج مراجعة</b>' : '') + '</div></div>' +
+      '<button data-o="' + x.id + '" style="flex:0;white-space:nowrap">فتح</button></div></div>';
+  });
+  shell('exams', gradeBar() + (otherTodo ? '<p class="muted">في ' + GN[GRADE === '1' ? '2' : '1'] + ' يوجد ' + otherTodo + ' تسليم بانتظار المراجعة.</p>' : '') + h);
+  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => T('/exam/' + b.dataset.o));
+}
+
+/* ---- امتحان جديد ---- */
+async function viewNew() {
+  shellLoading('new');
+  const grade = GRADE;
+  if (!LESSONS_CACHE[grade]) LESSONS_CACHE[grade] = await tapi('getLessons', grade);
+  const units = {};
+  LESSONS_CACHE[grade].forEach(l => { (units[l.unit] = units[l.unit] || { t: l.unitTitle, ls: [] }).ls.push(l); });
+  let ul = '';
+  Object.keys(units).forEach(u => {
+    ul += '<div class="unit"><b><input type="checkbox" class="uall" data-u="' + u + '" aria-label="تحديد الوحدة ' + u + '">الوحدة ' + u + ': ' + esc(units[u].t) + '</b>';
+    units[u].ls.forEach(l => { ul += '<label class="les"><input type="checkbox" class="lc" data-u="' + u + '" value="' + l.id + '"><span>درس ' + l.lesson + ': ' + esc(l.title) + ' <span class="muted">(ص ' + esc(l.pages) + ')</span></span></label>'; });
+    ul += '</div>';
+  });
+  shell('new', gradeBar() + '<div class="card"><h2>امتحان جديد — ' + GN[grade] + '</h2>' +
+    '<label for="t">عنوان المراجعة</label><input type="text" id="t" placeholder="مثال: مراجعة الوحدة الأولى">' +
+    '<label>الدروس (من كتاب الوزارة)</label>' + ul +
+    '<div class="row"><div><label for="nm">عدد الاختياري</label><input type="number" id="nm" value="10" min="0" max="30"></div>' +
+    '<div><label for="ne">عدد المقالي</label><input type="number" id="ne" value="3" min="0" max="10"></div>' +
+    '<div><label for="np">درجة كل مقالي</label><input type="number" id="np" value="2" min="1" max="10"></div></div>' +
+    '<label for="es">مصدر الأسئلة المقالية</label><select id="es"><option value="ai">يولّدها الذكاء الاصطناعي من نص الكتاب</option>' +
+    (grade === '1' ? '<option value="bank">من ملفاتك (الأزهر والمحافظات وتمارين الكتاب) ثم يكمّل بالذكاء الاصطناعي</option>' : '') + '</select>' +
+    '<label for="du">مدة الامتحان بالدقائق (اختياري)</label><input type="number" id="du" min="0" max="300" placeholder="مثال: 30">' +
+    '<div class="muted">المؤقت يبدأ لكل طالب من لحظة ضغطه "ابدأ الامتحان"، فيصلح لمجموعات في أيام ومواعيد مختلفة. المواعيد والمجموعات تضبطينها بعد الإنشاء من تبويب "الإعدادات".</div>' +
+    '<button id="mk" style="margin-top:14px">توليد الامتحان</button><div id="mkmsg"></div></div>');
+  document.querySelectorAll('.uall').forEach(c => c.onchange = () => document.querySelectorAll('.lc[data-u="' + c.dataset.u + '"]').forEach(x => x.checked = c.checked));
+  $('mk').onclick = async () => {
+    const ids = [...document.querySelectorAll('.lc:checked')].map(x => x.value);
+    if (!ids.length) { $('mkmsg').innerHTML = '<p class="err">اختاري درسًا واحدًا على الأقل</p>'; return; }
+    busy($('mk'), true, 'جاري التوليد… (قد يستغرق حتى دقيقة)'); $('mkmsg').innerHTML = '';
+    try { const r = await tapi('createExam', $('t').value, ids, $('nm').value, $('ne').value, $('np').value, $('es').value, 0, 0, $('du').value, grade); CUR = null; T('/exam/' + r.id + '/q'); }
+    catch (e) { $('mkmsg').innerHTML = '<p class="err">' + esc(e.message) + '</p>'; busy($('mk'), false, 'توليد الامتحان'); }
+  };
+}
+
+/* ---- صفحة الامتحان ---- */
+async function loadExam(id, force) {
+  if (!force && CUR && CUR.id === id && Date.now() - CUR.at < 20000) return CUR;
+  const [pv, sb] = await Promise.all([tapi('previewExam', id), tapi('listSubs', id)]);
+  if (!CUR || CUR.id !== id) { FILTER = 'all'; QUERY = ''; GROUPF = ''; }
+  CUR = { id, pv, sb, at: Date.now() }; SUBLIST = sb.subs;
+  return CUR;
+}
+const inG = s => !GROUPF || (GROUPF === '__none' ? !s.group : s.group === GROUPF);
+const filtered = () => SUBLIST.filter(s => inF(s, FILTER) && (!QUERY || nrm(s.name).indexOf(nrm(QUERY)) > -1) && inG(s));
+
+async function viewExam(id, tab, sid) {
+  shellLoading('exams');
+  await loadExam(id, tab !== 'sub' && !!CUR && CUR.id === id && Date.now() - CUR.at > 5000);
+  const pv = CUR.pv, link = base() + '?exam=' + id;
+  if (GRADE !== pv.grade) { GRADE = pv.grade; LS.set('abjad_grade', GRADE); }
+  const subsTab = tab === 's' || tab === 'sub';
+  let h = '<button class="ghost" id="bk">← امتحاناتي</button><h2 style="margin-top:12px">' + esc(pv.title) + ' <span class="tag">' + GN[pv.grade] + '</span> <span class="tag ' + (pv.active ? 'published' : '') + '">' + (pv.active ? 'مفتوح' : 'مغلق') + '</span></h2>' +
+    '<div class="row" style="margin-bottom:6px"><input type="text" id="lk" readonly class="link" value="' + esc(link) + '"><button id="cp" style="flex:0">نسخ رابط الطلاب</button></div>' +
+    '<div class="tabs"><button id="ts" class="' + (subsTab ? 'on' : '') + '">التسليمات (' + SUBLIST.length + ')</button><button id="tq" class="' + (tab === 'q' ? 'on' : '') + '">الأسئلة</button>' +
+    '<button id="tg" class="' + (tab === 'g' ? 'on' : '') + '">الإعدادات والمجموعات</button></div><div id="pane"></div>';
+  shell('exams', h);
+  $('bk').onclick = () => T('/exams');
+  $('cp').onclick = () => { $('lk').select(); try { document.execCommand('copy'); $('cp').textContent = 'تم النسخ'; } catch (e) {} };
+  $('ts').onclick = () => T('/exam/' + id); $('tq').onclick = () => T('/exam/' + id + '/q'); $('tg').onclick = () => T('/exam/' + id + '/g');
+  if (tab === 'q') drawQuestions(id);
+  else if (tab === 'g') drawSettings(id);
+  else if (tab === 'sub') drawSub(id, sid);
+  else drawList(id);
+}
+const reload = async (id, tab) => { await loadExam(id, true); T('/exam/' + id + (tab ? '/' + tab : '')); };
+
+function drawQuestions(id) {
+  const d = CUR.pv; let h = '<p class="muted">كل سؤال عليه الدرس والصفحة والعبارة الداعمة من الكتاب. الحذف متاح قبل وصول أول تسليم فقط.</p>';
+  d.mcq.forEach((q, i) => {
+    h += '<div class="card"><div class="q">' + (i + 1) + '. ' + esc(q.q) + '</div>';
+    q.options.forEach((o, j) => { h += '<div style="' + (j === q.answer ? 'font-weight:800;color:var(--ok)' : '') + '">' + 'أبجد'[j] + ') ' + esc(o) + (j === q.answer ? ' ✓' : '') + '</div>'; });
+    h += (q.evidence ? '<div class="ev">درس ' + esc(q.lesson) + (q.page ? ' - ص ' + esc(q.page) : '') + ': ' + esc(q.evidence) + '</div>' : '') +
+      (q.solution ? '<div class="ev">الحل: ' + esc(q.solution) + '</div>' : '') + '<div style="margin-top:8px"><button class="danger" data-d="mcq" data-i="' + i + '">حذف السؤال</button></div></div>';
+  });
+  d.essay.forEach((q, i) => {
+    h += '<div class="card"><div class="q">مقالي ' + (i + 1) + ' (' + q.points + ' درجة) <span class="tag">' + (q.src === 'bank' ? 'من ملفاتك' : 'من الكتاب') + '</span>: ' + esc(q.q) + '</div><div class="ans">' + esc(q.model) + '</div>' +
+      (q.evidence ? '<div class="ev">درس ' + esc(q.lesson) + (q.page ? ' - ص ' + esc(q.page) : '') + ': ' + esc(q.evidence) + '</div>' : (q.lesson ? '<div class="ev">درس ' + esc(q.lesson) + '</div>' : '')) +
+      '<div style="margin-top:8px"><button class="danger" data-d="essay" data-i="' + i + '">حذف السؤال</button></div></div>';
+  });
+  $('pane').innerHTML = h;
+  $('pane').querySelectorAll('[data-d]').forEach(b => b.onclick = async () => {
+    if (!confirm('حذف هذا السؤال؟')) return;
+    try { await tapi('removeQuestion', id, b.dataset.d, +b.dataset.i); await reload(id, 'q'); } catch (e) { alert(e.message); }
   });
 }
-const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,6);
-const studs = g => db.students.filter(s => s.g === g);
-const attKeys = (g, m) => Object.keys(db.att).filter(k => k.startsWith(g + '|') && k.split('|')[1].slice(5,7) === m);
-const absCount = (id, g, m) => attKeys(g, m).filter(k => db.att[k][id] === 'a').length;
-const presCount = (id, g, m) => attKeys(g, m).filter(k => db.att[k][id] === 'p').length;
-const isPaid = (id, m) => db.mp[id + '_' + m] !== undefined;
-const spKeys = (g, m) => Object.keys(db.sp).filter(k => k.startsWith(g + '|') && k.split('|')[1].slice(5,7) === m);
-const paidN = (id, g, m) => spKeys(g, m).filter(k => db.sp[k][id] !== undefined).length;
-const paidSum = (id, g, m) => spKeys(g, m).reduce((a, k) => a + (+db.sp[k][id] || 0), 0);
-const unpaidN = (id, g, m) => attKeys(g, m).filter(k => db.att[k][id] === 'p' && !(db.sp[k] && db.sp[k][id] !== undefined)).length;
-const tasksOf = (g, m) => db.tasks.filter(t => t.g === g && t.m === m);
 
-function dashCard(g, m) {
-  const st = studs(g), ids = st.map(s => s.id), price = db.price[g] || 0, sess = MODE[g] === 's';
-  let p = 0, a = 0;
-  attKeys(g, m).forEach(k => ids.forEach(id => { if (db.att[k][id] === 'p') p++; if (db.att[k][id] === 'a') a++; }));
-  const rate = p + a ? Math.round(p / (p + a) * 100) : 0;
-  const tk = tasksOf(g, m);
-  const tdone = tk.reduce((n, t) => n + ids.filter(id => db.done[t.id + '_' + id]).length, 0);
-  const trate = tk.length && ids.length ? Math.round(tdone / (tk.length * ids.length) * 100) : 0;
-  const risky = st.map(s => ({s, n: absCount(s.id, g, m)})).filter(x => x.n >= 2).sort((x, y) => y.n - x.n);
-  let payStat, collected, oweHtml;
-  if (sess) {
-    collected = ids.reduce((x, id) => x + paidSum(id, g, m), 0);
-    payStat = `<div class="stat"><b>${ids.reduce((x, id) => x + paidN(id, g, m), 0)}</b><small>حصص مدفوعة</small></div>`;
-    const owe = st.map(s => ({s, n: unpaidN(s.id, g, m)})).filter(x => x.n > 0);
-    oweHtml = owe.length ? `<p style="margin-bottom:4px"><b>حصص حضروها ولسه ما دفعوش:</b></p>` + owe.map(x => `<div>${esc(x.s.name)} — ${x.n} حصة${price ? ' (' + x.n * price + ' جنيه)' : ''}</div>`).join('') : '';
-  } else {
-    const paidIds = ids.filter(id => isPaid(id, m));
-    collected = paidIds.reduce((x, id) => x + (+db.mp[id + '_' + m] || 0), 0);
-    payStat = `<div class="stat"><b>${paidIds.length}/${st.length}</b><small>دفعوا الشهر</small></div>`;
-    const owe = st.filter(s => !isPaid(s.id, m));
-    oweHtml = owe.length ? `<p style="margin-bottom:4px"><b>لسه ما دفعوش:</b> ${owe.map(s => esc(s.name)).join('، ')}</p>` : '';
-  }
-  return `<div class="card"><h3>${GN[g]} — ${MN[m]} <small style="font-weight:400">(${sess ? 'دفع بالحصة' : 'دفع بالشهر'})</small></h3>
-    <div class="grid">
-      <div class="stat"><b>${st.length}</b><small>عدد الطلاب</small></div>
-      <div class="stat"><b>${rate}%</b><small>نسبة الحضور (${attKeys(g, m).length} حصة)</small></div>
-      ${payStat}
-      <div class="stat"><b>${collected}</b><small>إجمالي المحصّل (جنيه)</small></div>
-    </div>
-    <p style="margin:12px 0 2px">التاسكات: ${trate}% (${tk.length} تاسك)</p>
-    <div class="bar"><i style="width:${trate}%"></i></div>
-    ${risky.length ? `<p class="warn" style="margin-bottom:4px">غياب متكرر:</p>` + risky.map(x => `<div>${esc(x.s.name)} — ${x.n} غياب</div>`).join('') : ''}
-    ${oweHtml}
-  </div>`;
+function drawSettings(id) {
+  const pv = CUR.pv, b = base();
+  let h = '<div class="card"><b>حالة الامتحان</b><div class="muted">المغلق لا يقبل طلابًا جددًا (من سلّم يرى نتيجته دائمًا).</div>' +
+    '<button class="ghost" id="tg2" style="margin-top:8px">' + (pv.active ? 'إغلاق الامتحان' : 'فتح الامتحان') + '</button></div>' +
+    '<div class="card"><b>المؤقت (مدة الامتحان)</b><div class="muted">يبدأ لكل طالب من لحظة ضغطه "ابدأ الامتحان"، ويُسلَّم تلقائيًا عند انتهائه. اتركيه فارغًا بدون مؤقت.</div>' +
+    '<div class="row" style="margin-top:8px"><input type="number" id="du" min="0" max="300" value="' + (pv.duration || '') + '" placeholder="دقائق"><button id="sd" style="flex:0">حفظ</button></div></div>' +
+    '<div class="card"><b>المواعيد العامة</b><div class="muted">أول وآخر وقت يستطيع فيه الطالب أن <b>يبدأ</b> الامتحان من الرابط العام. من بدأ قبل الإغلاق يكمل وقته. اتركيهما فارغين لامتحان مفتوح دائمًا.</div>' +
+    '<div class="row"><div><label for="oa">يبدأ في</label><input type="datetime-local" id="oa" value="' + toVal(pv.openAt) + '"></div><div><label for="ca">يُغلق في</label><input type="datetime-local" id="ca" value="' + toVal(pv.closeAt) + '"></div></div>' +
+    '<button class="ghost" id="sw" style="margin-top:8px">حفظ المواعيد</button></div>' +
+    '<div class="card"><b>المجموعات (أيام ومواعيد مختلفة لنفس الامتحان)</b><div class="muted">لكل مجموعة رابط خاص بموعدها، ولا يتغير الامتحان ولا درجاته. من يفتح رابط مجموعته خارج موعدها يرى أنه مغلق.</div>';
+  if (!pv.sessions.length) h += '<p class="muted">لم تُضف مجموعات بعد.</p>';
+  pv.sessions.forEach(s => {
+    const lk = b + '?exam=' + id + '&g=' + s.id;
+    h += '<div style="border-top:1px solid var(--line);padding:10px 0"><b>' + esc(s.name) + '</b> <span class="muted">يبدأ: ' + (fmtT(s.openAt) || 'دائمًا') + ' · يُغلق: ' + (fmtT(s.closeAt) || 'بدون') + '</span>' +
+      '<div class="row" style="margin-top:6px"><input type="text" readonly class="link" value="' + esc(lk) + '"><button class="ghost cps" style="flex:0">نسخ</button><button class="danger rms" data-r="' + s.id + '" style="flex:0">حذف</button></div></div>';
+  });
+  h += '<div style="border-top:2px solid var(--line);margin-top:10px;padding-top:6px"><label for="gn">اسم مجموعة جديدة</label><input type="text" id="gn" placeholder="مثال: مجموعة السبت">' +
+    '<div class="row"><div><label for="goa">يبدأ في</label><input type="datetime-local" id="goa"></div><div><label for="gca">يُغلق في</label><input type="datetime-local" id="gca"></div></div>' +
+    '<button id="ag" style="margin-top:8px">إضافة المجموعة</button><div id="gm" class="err"></div></div></div>';
+  $('pane').innerHTML = h;
+  $('tg2').onclick = async () => { await tapi('setActive', id, !pv.active); await reload(id, 'g'); };
+  $('sd').onclick = async () => { await tapi('setDuration', id, $('du').value); await reload(id, 'g'); };
+  $('sw').onclick = async () => { await tapi('setWindow', id, fromVal($('oa').value), fromVal($('ca').value)); await reload(id, 'g'); };
+  $('ag').onclick = async () => { try { await tapi('addSession', id, $('gn').value, fromVal($('goa').value), fromVal($('gca').value)); await reload(id, 'g'); } catch (e) { $('gm').textContent = e.message; } };
+  $('pane').querySelectorAll('.rms').forEach(b2 => b2.onclick = async () => { if (confirm('حذف هذه المجموعة؟ (التسليمات السابقة تبقى)')) { await tapi('removeSession', id, b2.dataset.r); await reload(id, 'g'); } });
+  $('pane').querySelectorAll('.cps').forEach(b2 => b2.onclick = () => { const i = b2.previousElementSibling; i.select(); try { document.execCommand('copy'); b2.textContent = 'تم'; } catch (e) {} });
 }
 
-function viewDash() {
-  return dashCard('1', S.m) + dashCard('2', S.m) + dashCard('3', S.m) +
-    `<div class="card"><h3>نسخة احتياطية</h3>
-      <p style="margin-top:0;font-size:14px">البيانات محفوظة في المتصفح. خدي نسخة احتياطية من وقت لوقت.</p>
-      <div class="tools"><button class="btn" data-click="exp">تنزيل نسخة</button>
-      <label class="btn ghost" style="cursor:pointer">استرجاع نسخة<input type="file" accept=".json" hidden data-change="imp"></label></div></div>`;
+const FILTERS = [['all', 'الكل'], ['review', 'جاهز للمراجعة'], ['wait', 'بانتظار التصحيح الآلي'], ['manual', 'يحتاج تصحيحًا'], ['published', 'منشور']];
+const inF = (s, f) => f === 'all' || (f === 'review' && (s.status === 'pending' || s.status === 'reviewed')) || (f === 'wait' && s.status === 'ungraded') || (f === 'manual' && s.status === 'manual') || (f === 'published' && s.status === 'published');
+const subTags = s => '<span class="tag">' + (s.mode === 'offline' ? 'أوفلاين: ' + esc(s.place) : 'أونلاين') + '</span>' + (s.group ? ' <span class="tag">' + esc(s.group) + '</span>' : '') + (s.late ? ' <span class="tag manual">متأخر ' + s.late + ' د</span>' : '');
+
+function drawList(id) {
+  const cnt = f => SUBLIST.filter(s => inG(s) && inF(s, f)).length;
+  const shown = filtered(), toAi = cnt('wait') + cnt('manual');
+  const groups = [...new Set(SUBLIST.map(s => s.group).filter(Boolean))];
+  const hasNone = SUBLIST.some(s => !s.group);
+  const gchips = groups.length ? '<div class="muted" style="margin-top:8px">المجموعة:</div><div class="chips"><button class="chip ' + (GROUPF === '' ? 'on' : '') + '" data-g="">كل المجموعات (' + SUBLIST.length + ')</button>' +
+    groups.map(g => '<button class="chip ' + (GROUPF === g ? 'on' : '') + '" data-g="' + esc(g) + '">' + esc(g) + ' (' + SUBLIST.filter(s => s.group === g).length + ')</button>').join('') +
+    (hasNone ? '<button class="chip ' + (GROUPF === '__none' ? 'on' : '') + '" data-g="__none">الرابط العام (' + SUBLIST.filter(s => !s.group).length + ')</button>' : '') + '</div>' : '';
+  const gname = GROUPF === '__none' ? 'الرابط العام' : GROUPF;
+  let h = gchips + (GROUPF ? '<div class="card" style="padding:8px 12px;margin:8px 0"><b>' + esc(CUR.pv.title) + '</b> — المجموعة: <b>' + esc(gname) + '</b></div>' : '') +
+    '<div class="row" style="margin:10px 0"><button id="pa">' + (GROUPF ? 'نشر الجاهز في هذه المجموعة' : 'نشر كل الجاهز للمراجعة') + ' (' + cnt('review') + ')</button>' +
+    (toAi ? '<button class="ghost" id="rg">تصحيح آلي الآن (' + toAi + ')</button>' : '') + '<button class="ghost" id="rf">تحديث</button></div>' +
+    (cnt('wait') ? '<p class="muted">التصحيح الآلي يعمل تلقائيًا كل دقيقة؛ كل ما تحتاجينه هو الانتظار ثم مراجعة النتائج.</p>' : '') +
+    '<div class="chips">' + FILTERS.map(f => '<button class="chip ' + (FILTER === f[0] ? 'on' : '') + '" data-f="' + f[0] + '">' + f[1] + ' (' + cnt(f[0]) + ')</button>').join('') + '</div>' +
+    '<input type="text" id="q" placeholder="بحث بالاسم" value="' + esc(QUERY) + '" style="margin:8px 0">';
+  if (!shown.length) h += '<div class="card muted">لا توجد تسليمات هنا.</div>';
+  shown.forEach(s => {
+    h += '<button class="srow" data-s="' + s.id + '"><span><b>' + esc(s.name) + '</b><br>' + subTags(s) + '</span>' +
+      '<span class="muted">اختياري ' + fr(s.mcqScore, s.mcqTotal) + '<br>مقالي (آلي) ' + fr(aiTotal(s), s.essayTotal) + '</span><span class="tag ' + s.status + '">' + (STAT[s.status] || s.status) + '</span></button>';
+  });
+  $('pane').innerHTML = h;
+  $('pa').onclick = async () => { if (confirm(GROUPF ? 'نشر درجات الجاهز للمراجعة في هذه المجموعة؟' : 'نشر درجات كل التسليمات الجاهزة للمراجعة؟')) { await tapi('publishAll', id, GROUPF); await reload(id); } };
+  if ($('rg')) $('rg').onclick = async () => {
+    busy($('rg'), true, 'جاري التصحيح…');
+    try { const r = await tapi('regrade', id); if (r.left) alert('تم تصحيح ' + r.done + ' وتبقى ' + r.left + ' (اضغطي مرة أخرى أو انتظري التصحيح التلقائي)'); } catch (e) { alert(e.message); }
+    await reload(id);
+  };
+  $('rf').onclick = () => reload(id);
+  $('pane').querySelectorAll('[data-f]').forEach(b => b.onclick = () => { FILTER = b.dataset.f; drawList(id); });
+  $('pane').querySelectorAll('[data-g]').forEach(b => b.onclick = () => { GROUPF = b.dataset.g; drawList(id); });
+  $('q').oninput = e => { QUERY = e.target.value.trim(); const p = e.target.selectionStart; drawList(id); $('q').focus(); $('q').setSelectionRange(p, p); };
+  $('pane').querySelectorAll('[data-s]').forEach(b => b.onclick = () => T('/exam/' + id + '/sub/' + b.dataset.s));
 }
 
-function viewStu() {
-  const st = studs(S.g);
-  return `<div class="card"><h3>طلاب ${GN[S.g]}</h3>
-    <div class="add"><input type="text" id="sn" placeholder="اسم الطالب"><input type="tel" id="sp" placeholder="رقم التليفون (اختياري)"><button class="btn" data-click="addStu">إضافة</button></div>
-    ${st.length ? st.map(s => `<div class="row"><div class="nm">${esc(s.name)}<small>${esc(s.phone || '')}</small></div><button class="btn red" data-click="delStu|${s.id}">${S.arm === 's' + s.id ? 'اضغطي تاني للتأكيد' : 'حذف'}</button></div>`).join('') : '<div class="empty">لسه مفيش طلاب. ضيفي أول طالب.</div>'}
-  </div>`;
+function drawSub(id, sid) {
+  let list = filtered(); let i = list.findIndex(s => s.id === sid);
+  if (i < 0) { list = SUBLIST; i = list.findIndex(s => s.id === sid); }
+  if (i < 0) { $('pane').innerHTML = '<div class="card err">التسليم غير موجود</div>'; return; }
+  const s = list[i], essayQ = CUR.sb.essayQ;
+  const nav = d => '/exam/' + id + '/sub/' + list[i + d].id;
+  let h = '<div class="row" style="align-items:center;margin:10px 0"><button class="ghost" id="bl">← القائمة</button><span class="muted" style="text-align:center">' + (i + 1) + ' من ' + list.length + '</span>' +
+    '<button class="ghost" id="pv"' + (i === 0 ? ' disabled' : '') + '>السابق</button><button class="ghost" id="nx"' + (i === list.length - 1 ? ' disabled' : '') + '>التالي</button></div>' +
+    '<div class="card"><b>' + esc(s.name) + '</b> <span class="tag ' + s.status + '">' + (STAT[s.status] || s.status) + '</span> ' + subTags(s) +
+    '<div class="muted">الاختياري: ' + fr(s.mcqScore, s.mcqTotal) + '</div>';
+  essayQ.forEach((q, k) => {
+    const g = s.grades[k] || { score: 0, feedback: s.status === 'ungraded' ? 'لم يُصحح آليًا بعد' : '' };
+    h += '<div style="margin-top:12px"><div class="q">' + esc(q.q) + '</div><div class="muted">النموذجية: ' + esc(q.model) + '</div><div class="ans">' + esc(s.essayAnswers[k] || '(لا إجابة)') + '</div>' +
+      '<div>الدرجة <input type="number" class="g" step="0.5" min="0" max="' + q.points + '" value="' + g.score + '"> من ' + q.points + ' <span class="muted">— ' + esc(g.feedback) + '</span></div></div>';
+  });
+  h += '<label>ملاحظة للطالب (اختياري)</label><input type="text" class="cm" value="' + esc(s.comment) + '"><div class="row" style="margin-top:10px">' +
+    '<button class="ghost" id="sv">حفظ</button><button id="pb">حفظ ونشر' + (i < list.length - 1 ? ' ثم التالي' : '') + '</button></div><div id="em" class="err"></div></div>';
+  $('pane').innerHTML = h;
+  $('bl').onclick = () => T('/exam/' + id);
+  if (i > 0) $('pv').onclick = () => T(nav(-1));
+  if (i < list.length - 1) $('nx').onclick = () => T(nav(1));
+  const save = pub => async () => {
+    const sc = [...$('pane').querySelectorAll('.g')].map(x => +x.value);
+    try {
+      const r = await tapi('saveGrade', s.id, sc, $('pane').querySelector('.cm').value, pub);
+      s.status = r.status; s.essayScore = r.essayScore; s.comment = $('pane').querySelector('.cm').value;
+      s.grades = essayQ.map((q, k) => ({ score: sc[k], feedback: (s.grades[k] || {}).feedback || '' }));
+      if (pub && i < list.length - 1) T(nav(1)); else drawSub(id, sid);
+    } catch (e) { $('em').textContent = e.message; }
+  };
+  $('sv').onclick = save(false); $('pb').onclick = save(true);
 }
 
-function viewAtt() {
-  const st = studs(S.g), key = S.g + '|' + S.date, rec = db.att[key] || {};
-  const inMonth = S.date.slice(5,7) === S.m;
-  return `<div class="card"><h3>حضور ${GN[S.g]}</h3>
-    <div class="add"><input type="date" id="ad" value="${S.date}" min="${YEAR}-${S.m}-01" max="${YEAR}-${S.m}-31" data-change="date"></div>
-    ${inMonth ? '' : '<p class="warn">التاريخ ده مش في الشهر المختار.</p>'}
-    ${st.length ? `<div class="tools" style="margin:0 0 8px"><button class="btn gold" data-click="allP">الكل حاضر</button></div>` +
-    st.map(s => `<div class="row"><div class="nm">${esc(s.name)}<small>حضر ${presCount(s.id, S.g, S.m)} — غاب ${absCount(s.id, S.g, S.m)}</small></div>
-      <div class="tg"><button class="p ${rec[s.id] === 'p' ? 'on' : ''}" data-click="setAtt|${s.id}|p">حاضر</button><button class="a ${rec[s.id] === 'a' ? 'on' : ''}" data-click="setAtt|${s.id}|a">غايب</button></div></div>`).join('')
-    : '<div class="empty">ضيفي الطلاب الأول.</div>'}
-  </div>`;
+/* ---- الطلاب ---- */
+async function viewStudents() {
+  shellLoading('students');
+  STU = await tapi('listStudents', GRADE); SQ = ''; drawStudents();
 }
-
-function viewPay() { return MODE[S.g] === 's' ? viewPayS() : viewPayM(); }
-function viewPayS() {
-  const st = studs(S.g), key = S.g + '|' + S.date, rec = db.sp[key] || {}, att = db.att[key] || {};
-  const price = db.price[S.g] || 0;
-  const total = st.reduce((a, s) => a + paidSum(s.id, S.g, S.m), 0);
-  return `<div class="card"><h3>دفع ${GN[S.g]} (بالحصة) — ${MN[S.m]}</h3>
-    <label>سعر الحصة (جنيه)</label>
-    <div class="add"><input type="number" value="${price || ''}" data-change="price" data-g="${S.g}"></div>
-    <label>تاريخ الحصة</label>
-    <div class="add"><input type="date" value="${S.date}" min="${YEAR}-${S.m}-01" max="${YEAR}-${S.m}-31" data-change="date"></div>
-    ${st.length ? `<div class="tools" style="margin:0 0 8px"><button class="btn gold" data-click="paidPresent">الحاضرين دفعوا</button></div>` +
-    st.map(s => { const v = rec[s.id], ok = v !== undefined, tag = att[s.id] === 'p' ? 'حضر' : att[s.id] === 'a' ? 'غاب' : ''; return `<div class="row"><div class="nm">${esc(s.name)}<small>${tag ? tag + ' — ' : ''}دفع ${paidN(s.id, S.g, S.m)} حصة (${paidSum(s.id, S.g, S.m)} جنيه)${unpaidN(s.id, S.g, S.m) ? ' — عليه ' + unpaidN(s.id, S.g, S.m) + ' حصة' : ''}</small></div>
-      <button class="btn ${ok ? 'paid' : 'unpaid'}" data-click="togPayS|${s.id}">${ok ? 'دفع ' + v + ' ✓' : 'تسجيل دفع'}</button></div>`; }).join('')
-    : '<div class="empty">ضيفي الطلاب الأول.</div>'}
-    <p style="margin-bottom:0"><b>إجمالي ${MN[S.m]}: ${total} جنيه</b></p>
-  </div>`;
-}
-function viewPayM() {
-  const st = studs(S.g);
-  const total = st.reduce((a, s) => a + (+db.mp[s.id + '_' + S.m] || 0), 0);
-  return `<div class="card"><h3>دفع ${GN[S.g]} (بالشهر) — ${MN[S.m]}</h3>
-    <label>سعر الشهر (جنيه)</label>
-    <div class="add"><input type="number" value="${db.price[S.g] || ''}" data-change="price" data-g="${S.g}"></div>
-    ${st.length ? st.map(s => { const v = db.mp[s.id + '_' + S.m], ok = v !== undefined; return `<div class="row"><div class="nm">${esc(s.name)}<small>${ok ? 'دفع ' + v + ' جنيه' : 'لسه ما دفعش'}</small></div>
-      <button class="btn ${ok ? 'paid' : 'unpaid'}" data-click="togPay|${s.id}">${ok ? 'دفع ✓' : 'تسجيل دفع'}</button></div>`; }).join('')
-    : '<div class="empty">ضيفي الطلاب الأول.</div>'}
-    <p style="margin-bottom:0"><b>إجمالي ${MN[S.m]}: ${total} جنيه</b></p>
-  </div>`;
-}
-
-function viewTask() {
-  const st = studs(S.g), tk = tasksOf(S.g, S.m);
-  return `<div class="card"><h3>تاسكات ${GN[S.g]} — ${MN[S.m]}</h3>
-    <div class="add"><button class="btn" data-click="addTask">+ تاسك جديد</button></div>
-    ${tk.length ? tk.map(t => { const n = st.filter(s => db.done[t.id + '_' + s.id]).length; return `<details ${S.open === t.id ? 'open' : ''}><summary>${esc(t.title)} (${n}/${st.length})</summary>
-      ${st.map(s => `<div class="row"><div class="nm">${esc(s.name)}</div><button class="btn ${db.done[t.id + '_' + s.id] ? 'paid' : 'unpaid'}" data-click="togDoneB|${t.id}|${s.id}">${db.done[t.id + '_' + s.id] ? 'عمله ✓' : 'لسه'}</button></div>`).join('') || '<div class="empty">مفيش طلاب.</div>'}
-      <div class="tools" style="margin:8px 0"><button class="btn red" data-click="delTask|${t.id}">${S.arm === 't' + t.id ? 'اضغطي تاني للتأكيد' : 'حذف التاسك'}</button></div></details>`; }).join('')
-    : '<div class="empty">مفيش تاسكات للشهر ده.</div>'}
-  </div>`;
-}
-
-function render() {
-  try { renderInner(); }
-  catch (err) { document.getElementById('app').innerHTML = '<div class="card warn">خطأ في العرض: ' + esc(err.message) + '</div>'; }
-}
-function renderInner() {
-  document.querySelectorAll('[data-g]').forEach(b => b.classList.toggle('on', b.dataset.g === S.g));
-  document.querySelectorAll('[data-m]').forEach(b => b.classList.toggle('on', b.dataset.m === S.m));
-  document.querySelectorAll('[data-t]').forEach(b => b.classList.toggle('on', b.dataset.t === S.t));
-  const v = {dash: viewDash, stu: viewStu, att: viewAtt, pay: viewPay, task: viewTask}[S.t];
-  document.getElementById('app').innerHTML = v();
-}
-
-function addStu() {
-  const n = document.getElementById('sn').value.trim();
-  if (!n) return;
-  db.students.push({id: uid(), name: n, phone: document.getElementById('sp').value.trim(), g: S.g});
-  save('students'); render();
-}
-function delStu(id) {
-  if (!sure('s' + id)) return;
-  db.students = db.students.filter(s => s.id !== id);
-  Object.keys(db.att).forEach(k => delete db.att[k][id]);
-  Object.keys(db.mp).forEach(k => { if (k.startsWith(id + '_')) delete db.mp[k]; });
-  Object.keys(db.sp).forEach(k => { delete db.sp[k][id]; });
-  Object.keys(db.done).forEach(k => { if (k.endsWith('_' + id)) delete db.done[k]; });
-  save('students','att','sp','mp','done'); render();
-}
-function setAtt(id, v) {
-  const k = S.g + '|' + S.date;
-  db.att[k] = db.att[k] || {};
-  if (db.att[k][id] === v) delete db.att[k][id]; else db.att[k][id] = v;
-  save('att'); render();
-}
-function allP() {
-  const k = S.g + '|' + S.date;
-  db.att[k] = db.att[k] || {};
-  studs(S.g).forEach(s => db.att[k][s.id] = 'p');
-  save('att'); render();
-}
-function togPay(id) {
-  const k = id + '_' + S.m;
-  if (db.mp[k] !== undefined) { delete db.mp[k]; }
+function drawStudents() {
+  const list = STU.students.filter(s => !SQ || nrm(s.name).indexOf(nrm(SQ)) > -1);
+  let h = '<div class="card"><b>مقارنة الطلاب بين الامتحانات</b><div class="muted">اضغطي على أي طالب لترى كل امتحاناته ونقاط ضعفه. العلامة * تعني اختياري فقط لأن المقالي لم يُنشر بعد.</div>' +
+    '<div class="row" style="margin-top:10px"><button id="bs">تحديث ورقة الملخص في الشيت</button><a id="shl" href="' + esc(STU.sheetUrl) + '" target="_blank" rel="noopener" style="text-align:center;text-decoration:none;padding:10px;border:1.5px solid var(--g);border-radius:8px;font-weight:800;color:var(--g)">فتح الشيت</a></div><div id="bm" class="muted" style="margin-top:6px"></div></div>' +
+    '<input type="text" id="sq" placeholder="بحث بالاسم" value="' + esc(SQ) + '">';
+  if (!STU.students.length) h += '<div class="card muted">لا يوجد طلاب بعد.</div>';
   else {
-    let a = db.price[S.g] || 0;
-    if (!a) { setSt('اكتبي السعر في خانة السعر الأول', true); return; }
-    db.mp[k] = +a || 0;
-  }
-  save('mp'); render();
-}
-function togPayS(id) {
-  const k = S.g + '|' + S.date;
-  db.sp[k] = db.sp[k] || {};
-  if (db.sp[k][id] !== undefined) { delete db.sp[k][id]; }
-  else {
-    let a = db.price[S.g] || 0;
-    if (!a) { setSt('اكتبي السعر في خانة السعر الأول', true); return; }
-    db.sp[k][id] = +a || 0;
-  }
-  save('sp'); render();
-}
-function paidPresent() {
-  const k = S.g + '|' + S.date, att = db.att[k] || {};
-  db.sp[k] = db.sp[k] || {};
-  studs(S.g).forEach(s => { if (att[s.id] === 'p' && db.sp[k][s.id] === undefined) db.sp[k][s.id] = db.price[S.g] || 0; });
-  save('sp'); render();
-}
-function togDoneB(t, s) { S.open = t; togDone(t, s, !db.done[t + '_' + s]); }
-function addTask() {
-  const t = 'تاسك ' + (tasksOf(S.g, S.m).length + 1), nid = uid();
-  S.open = nid;
-  db.tasks.push({id: nid, title: t, g: S.g, m: S.m});
-  save('tasks'); render();
-}
-function delTask(id) {
-  if (!sure('t' + id)) return;
-  db.tasks = db.tasks.filter(t => t.id !== id);
-  Object.keys(db.done).forEach(k => { if (k.startsWith(id + '_')) delete db.done[k]; });
-  save('tasks','done'); render();
-}
-function togDone(t, s, v) { if (v) db.done[t + '_' + s] = 1; else delete db.done[t + '_' + s]; save('done'); render(); }
-
-function exp() {
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(new Blob([JSON.stringify(db)], {type: 'application/json'}));
-  a.download = 'abjad-code-backup-' + new Date().toISOString().slice(0, 10) + '.json';
-  a.click();
-}
-function imp(inp) {
-  const f = inp.files[0]; if (!f) return;
-  const r = new FileReader();
-  r.onload = () => { try { db = Object.assign({students:[],att:{},sp:{},mp:{},tasks:[],done:{},price:{'1':0,'2':0,'3':0}}, JSON.parse(r.result)); save(); render(); setSt('تم الاسترجاع'); } catch(e) { setSt('الملف غير صالح', true); } };
-  r.readAsText(f);
-}
-
-document.querySelectorAll('[data-g]').forEach(b => b.onclick = () => { S.g = b.dataset.g; render(); });
-document.querySelectorAll('[data-m]').forEach(b => b.onclick = () => { S.m = b.dataset.m; S.date = YEAR + '-' + S.m + '-01'; render(); });
-document.querySelectorAll('[data-t]').forEach(b => b.onclick = () => { S.t = b.dataset.t; render(); });
-document.addEventListener('click', e => {
-  const el = e.target.closest('[data-click]'); if (!el) return;
-  const [fn, ...a] = el.dataset.click.split('|');
-  if (typeof window[fn] === 'function') window[fn](...a);
-});
-document.addEventListener('change', e => {
-  const el = e.target, c = el.dataset && el.dataset.change; if (!c) return;
-  if (c === 'price') { db.price[el.dataset.g] = +el.value; save('price'); }
-  else if (c === 'date') { S.date = el.value; render(); }
-  else if (c === 'done') togDone(el.dataset.t, el.dataset.s, el.checked);
-  else if (c === 'imp') imp(el);
-});
-render();
-
-let first = true;
-async function poll() {
-  try {
-    const r = await api();
-    const before = JSON.stringify(db);
-    let anyServer = false;
-    PARTS.forEach(p => {
-      const v = r.data[p];
-      if (v === null || v === undefined) return;
-      const isArr = p === 'students' || p === 'tasks';
-      if (!(isArr ? Array.isArray(v) : (typeof v === 'object' && !Array.isArray(v)))) return;
-      anyServer = true;
-      if (!dirty.has(p)) db[p] = v;
+    h += '<div class="mxw"><table class="mx"><thead><tr><th>الطالب</th><th>المتوسط</th>' + STU.exams.map(e => '<th>' + esc(e.title) + '</th>').join('') + '</tr></thead><tbody>';
+    list.forEach(s => {
+      h += '<tr data-k="' + esc(s.key) + '"><td><b>' + esc(s.name) + '</b><div class="muted">' + esc(s.place) + '</div></td><td>' + pctTag(s.avg) + '</td>' +
+        STU.exams.map(e => '<td>' + (s.scores[e.id] ? pctTag(s.scores[e.id].pct, s.scores[e.id].partial) : '<span class="muted">—</span>') + '</td>').join('') + '</tr>';
     });
-    if (first) { first = false; if (!anyServer && db.students.length) save(); }
-    setSt('متزامن ✓');
-    if (JSON.stringify(db) === before) return;
-    const a = document.activeElement;
-    if (a && a.tagName === 'INPUT' && a.type !== 'checkbox' && a.value) return;
-    render();
-  } catch (e) { if (!(e && e.code === 'pin')) setSt('مفيش اتصال — الشغل محفوظ على الجهاز', true); }
+    h += '</tbody></table></div>';
+  }
+  shell('students', gradeBar() + h);
+  $('sq').oninput = e => { SQ = e.target.value; const p = e.target.selectionStart; drawStudents(); $('sq').focus(); $('sq').setSelectionRange(p, p); };
+  $('bs').onclick = async () => {
+    busy($('bs'), true, 'جاري التحديث…');
+    try { const r = await tapi('buildSummary', GRADE); $('bm').innerHTML = 'تم تحديث ورقة "' + (GRADE === '2' ? 'الملخص - تانية' : 'الملخص') + '" (' + r.students + ' طالب). <a href="' + esc(r.url) + '" target="_blank" rel="noopener">افتحي الورقة</a>'; }
+    catch (e) { $('bm').innerHTML = '<span class="err">' + esc(e.message) + '</span>'; }
+    busy($('bs'), false, 'تحديث ورقة الملخص في الشيت');
+  };
+  app.querySelectorAll('tr[data-k]').forEach(r => r.onclick = () => T('/student/' + encodeURIComponent(r.dataset.k)));
 }
-poll();
-setInterval(() => { if (!document.hidden) poll(); }, 20000);
-document.addEventListener('visibilitychange', () => { if (!document.hidden) poll(); });
+async function viewStudent(key) {
+  shellLoading('students');
+  const d = await tapi('getStudent', key, GRADE);
+  const sc = d.items.filter(i => i.pct !== null); let trend = '';
+  if (sc.length >= 2) { const df = sc[sc.length - 1].pct - sc[sc.length - 2].pct; trend = df > 0 ? '<span class="tag published">تحسّن ' + df + ' نقطة عن الامتحان السابق</span>' : (df < 0 ? '<span class="tag manual">تراجع ' + (-df) + ' نقطة عن الامتحان السابق</span>' : '<span class="tag">ثابت عن الامتحان السابق</span>'); }
+  let h = '<button class="ghost" id="bk">← الطلاب</button><div class="card" style="margin-top:12px"><h2>' + esc(d.name) + '</h2><div class="muted">' + esc(d.place) + '</div><div style="margin-top:6px">المتوسط العام: ' + pctTag(d.avg) + ' ' + trend + '</div></div>' +
+    '<div class="card"><b>يحتاج تركيز على</b>' + (d.weak.length ? d.weak.map(w => '<div class="ev" style="margin-top:8px">' + esc(w.label) + ' — فقد ' + w.ratio + '% من درجات هذا الدرس</div>').join('') : '<div class="muted">لا توجد دروس ضعيفة واضحة حتى الآن.</div>') + '</div>' +
+    '<div class="card"><b>امتحاناته (بالترتيب)</b>';
+  d.items.forEach(i => { h += '<button class="srow" data-e="' + esc(i.examId) + '" data-s="' + esc(i.subId) + '"><span><b>' + esc(i.title) + '</b>' + (i.group ? '<br><span class="tag">' + esc(i.group) + '</span>' : '') + '</span><span class="muted">اختياري ' + fr(i.mcqScore, i.mcqTotal) + (i.partial ? '' : '<br>مقالي ' + fr(i.essayScore, i.essayTotal)) + '</span><span>' + pctTag(i.pct, i.partial) + '</span></button>'; });
+  shell('students', h + '</div>');
+  $('bk').onclick = () => T('/students');
+  app.querySelectorAll('[data-e]').forEach(b => b.onclick = () => T('/exam/' + b.dataset.e + '/sub/' + b.dataset.s));
+}
+
+
+
+if (IS_T) { if (!PASS) teacherLogin(); else route(); }
+else if (EXAM_ID) studentStart();
+else { app.innerHTML = '<div class="card"><h2>مراجعة أبجد كود</h2><p>افتح رابط الامتحان الذي أرسلته المعلمة.</p></div>' + lookupBox(true); bindLookup(); }
+
 </script>
 </body>
 </html>
