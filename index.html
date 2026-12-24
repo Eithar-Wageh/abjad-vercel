@@ -100,6 +100,8 @@ input[type=datetime-local]{min-width:0;max-width:100%;width:100%}
 <div class="bar"></div>
 <div class="wrap" id="app"></div>
 <script>
+const CLIENT_V = 8;
+let SERVER_V = null;
 const API_URL = 'https://script.google.com/macros/s/AKfycbxBl03E-bDUkDeJenUylsjihn17bamdhK1afEJRl36WGhZhG_1viYBL9Voxn8lwRGXFpg/exec';
 const QS = new URLSearchParams(location.search);
 const EXAM_ID = (QS.get('exam') || '').replace(/[^A-Za-z0-9]/g, '');
@@ -160,7 +162,7 @@ function renderIntro(info) {
     '<div class="card"><ul class="rules"><li>' + info.mcqN + ' سؤال اختياري و' + info.essayN + ' سؤال مقالي.</li><li>' + dur + '</li>' +
     '<li>درجة الاختياري تظهر فور التسليم، ودرجة المقالي بعد مراجعة المعلمة.</li><li>تجد نتيجتك وإجاباتك لاحقًا على نفس الرابط.</li></ul></div>' +
     lookupBox(false) +
-    '<div class="card"><label for="nm">الاسم بالكامل</label><input type="text" id="nm" autocomplete="name">' +
+    '<div class="card">' + '<label for="nm">الاسم بالكامل</label><input type="text" id="nm" autocomplete="name">' +
     '<label>طريقة الحضور</label><div class="seg"><label class="opt"><input type="radio" name="mode" value="online" checked><span>أونلاين</span></label>' +
     '<label class="opt"><input type="radio" name="mode" value="offline"><span>أوفلاين (في سنتر)</span></label></div>' +
     '<div id="pl" class="hide"><label for="pc">اسم السنتر أو المكان</label><input type="text" id="pc"></div></div>' +
@@ -304,7 +306,9 @@ function teacherLogin(msg) {
 
 function shell(active, html) {
   app.innerHTML = '<div class="tnav"><button data-h="/exams" class="' + (active === 'exams' ? 'on' : '') + '">امتحاناتي</button><button data-h="/students" class="' + (active === 'students' ? 'on' : '') + '">الطلاب</button>' +
-    '<button data-h="/new" class="' + (active === 'new' ? 'on' : '') + '">+ امتحان جديد</button><button data-h="out" class="ghost" style="margin-right:auto">خروج</button></div>' + html;
+    '<button data-h="/new" class="' + (active === 'new' ? 'on' : '') + '">+ امتحان جديد</button><button data-h="out" class="ghost" style="margin-right:auto">خروج</button></div>' +
+    (SERVER_V !== CLIENT_V ? '<div class="card err">ملف Code.gs في Apps Script لسه قديم. الصقي الجديد ثم Deploy ← Manage deployments ← New version.</div>' : '') +
+    html + '<p class="muted" style="text-align:center">نسخة ' + CLIENT_V + '</p>';
   app.querySelectorAll('.tnav [data-h]').forEach(b => b.onclick = () => b.dataset.h === 'out' ? logout() : T(b.dataset.h));
   app.querySelectorAll('[data-gr]').forEach(b => b.onclick = () => { GRADE = b.dataset.gr; LS.set('abjad_grade', GRADE); route(); });
 }
@@ -313,6 +317,7 @@ const shellErr = (a, e) => shell(a, '<div class="card err">' + esc(e.message) + 
 
 async function route() {
   if (!PASS) return teacherLogin();
+  if (SERVER_V !== CLIENT_V) { try { SERVER_V = await api('version'); } catch (e) { SERVER_V = 0; } }
   const p = (location.hash || '#/exams').slice(2).split('/');
   const [a, b, c, d] = p;
   try {
@@ -341,11 +346,13 @@ async function viewExams() {
     else if (x.active && x.openAt && now < x.openAt) { st = 'لم يبدأ'; cls = 'pending'; }
     h += '<div class="card"><div class="row" style="align-items:center"><div><b>' + esc(x.title) + '</b> <span class="tag ' + cls + '">' + st + '</span>' +
       '<div class="muted">' + x.mcq + ' اختياري · ' + x.essay + ' مقالي' + (x.duration ? ' · ' + x.duration + ' دقيقة' : '') + (x.sessions ? ' · ' + x.sessions + ' مجموعات' : '') + '</div>' +
-      (x.groups.length && x.sessions ? '<div class="muted">' + x.groups.map(g => esc(g.name) + ': ' + g.count).join(' · ') + '</div>' : '') + '<div class="muted">' + x.total + ' تسليم' + (x.todo ? ' · <b style="color:var(--bad)">' + x.todo + ' يحتاج مراجعة</b>' : '') + '</div></div>' +
+      '<div class="muted">عن: ' + esc(x.about) + '</div>' +
+      (x.names.length ? '<div class="muted">المجموعات: ' + x.names.map(esc).join('، ') + '</div>' : '') +
+      (x.groups.length && x.names.length ? '<div class="muted">التسليمات: ' + x.groups.map(g => esc(g.name) + ' (' + g.count + ')').join(' · ') + '</div>' : '') + '<div class="muted">' + x.total + ' تسليم' + (x.todo ? ' · <b style="color:var(--bad)">' + x.todo + ' يحتاج مراجعة</b>' : '') + '</div></div>' +
       '<button data-o="' + x.id + '" style="flex:0;white-space:nowrap">فتح</button></div></div>';
   });
   shell('exams', gradeBar() + (otherTodo ? '<p class="muted">في ' + GN[GRADE === '1' ? '2' : '1'] + ' يوجد ' + otherTodo + ' تسليم بانتظار المراجعة.</p>' : '') + h);
-  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => T('/exam/' + b.dataset.o));
+  app.querySelectorAll('[data-o]').forEach(b => b.onclick = () => { CUR = null; T('/exam/' + b.dataset.o); });
 }
 
 /* ---- امتحان جديد ---- */
@@ -362,7 +369,7 @@ async function viewNew() {
     ul += '</div>';
   });
   shell('new', gradeBar() + '<div class="card"><h2>امتحان جديد — ' + GN[grade] + '</h2>' +
-    '<label for="t">عنوان المراجعة</label><input type="text" id="t" placeholder="مثال: مراجعة الوحدة الأولى">' +
+    '<label for="t">عنوان المراجعة</label><input type="text" id="t" placeholder="لو سبتيه فاضي يتسمّى بأسماء الدروس">' +
     '<label>الدروس (من كتاب الوزارة)</label>' + ul +
     '<div class="row"><div><label for="nm">عدد الاختياري</label><input type="number" id="nm" value="10" min="0" max="30"></div>' +
     '<div><label for="ne">عدد المقالي</label><input type="number" id="ne" value="3" min="0" max="10"></div>' +
@@ -393,6 +400,25 @@ async function loadExam(id, force) {
 const inG = s => !GROUPF || (GROUPF === '__none' ? !s.group : s.group === GROUPF);
 const filtered = () => SUBLIST.filter(s => inF(s, FILTER) && (!QUERY || nrm(s.name).indexOf(nrm(QUERY)) > -1) && inG(s));
 
+function copyText(t) { const a = document.createElement('textarea'); a.value = t; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); } catch (e) {} a.remove(); }
+function sendBox(id, pv) {
+  const L = base() + '?exam=' + id;
+  const general = '<div class="row" style="margin-top:6px"><input type="text" readonly class="link" value="' + esc(L) + '"><button data-c="' + esc(L) + '" style="flex:0">نسخ</button></div>';
+  let h = '<div class="card"><b>إرسال الامتحان</b><div class="muted">لكل مجموعة (أو كل مرة ترسلينه) رابط باسمها، تفتحينه وتغلقينه وحده.</div>';
+  pv.sessions.forEach(s => {
+    const on = pv.active && !s.closed, lk = L + '&g=' + s.id;
+    h += '<div style="border-top:1px solid var(--line);padding:8px 0"><b>' + esc(s.name) + '</b> <span class="tag ' + (on ? 'published' : 'manual') + '">' + (on ? 'مفتوح' : 'مغلق') + '</span>' +
+      '<div class="row" style="margin-top:6px"><button data-c="' + esc(lk) + '">نسخ الرابط</button><button class="ghost" data-t="' + s.id + '" data-close="' + (on ? 1 : 0) + '">' + (on ? 'إغلاق' : 'فتح') + '</button></div></div>';
+  });
+  h += '<div class="row" style="margin-top:8px"><input type="text" id="gq" placeholder="اسم مجموعة جديدة، مثل: السبت"><button id="gadd" style="flex:0">+ رابط جديد</button></div>';
+  h += pv.sessions.length ? '<details style="margin-top:10px"><summary>الرابط العام (بدون اسم مجموعة) — ' + (pv.active ? 'مفتوح' : 'مغلق') + '</summary>' + general + '</details>' : '<div class="muted" style="margin-top:10px">أو أرسلي الرابط العام:</div>' + general;
+  return h + '</div>';
+}
+function bindSendBox(id) {
+  app.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { copyText(b.dataset.c); b.textContent = 'تم النسخ'; });
+  app.querySelectorAll('[data-t][data-close]').forEach(b => b.onclick = async () => { b.disabled = true; try { await tapi('toggleSession', id, b.dataset.t, b.dataset.close === '1'); await loadExam(id, true); route(); } catch (e) { alert(e.message); b.disabled = false; } });
+  $('gadd').onclick = async () => { const n = $('gq').value.trim(); if (!n) { $('gq').focus(); return; } $('gadd').disabled = true; try { await tapi('addSession', id, n, 0, 0); await loadExam(id, true); route(); } catch (e) { alert(e.message); $('gadd').disabled = false; } };
+}
 async function viewExam(id, tab, sid) {
   shellLoading('exams');
   await loadExam(id, tab !== 'sub' && !!CUR && CUR.id === id && Date.now() - CUR.at > 5000);
@@ -400,12 +426,14 @@ async function viewExam(id, tab, sid) {
   if (GRADE !== pv.grade) { GRADE = pv.grade; LS.set('abjad_grade', GRADE); }
   const subsTab = tab === 's' || tab === 'sub';
   let h = '<button class="ghost" id="bk">← امتحاناتي</button><h2 style="margin-top:12px">' + esc(pv.title) + ' <span class="tag">' + GN[pv.grade] + '</span> <span class="tag ' + (pv.active ? 'published' : '') + '">' + (pv.active ? 'مفتوح' : 'مغلق') + '</span></h2>' +
-    '<div class="row" style="margin-bottom:6px"><input type="text" id="lk" readonly class="link" value="' + esc(link) + '"><button id="cp" style="flex:0">نسخ رابط الطلاب</button></div>' +
+    '<button class="ghost" id="rn" style="margin-bottom:8px">تغيير اسم الامتحان</button>' +
+    sendBox(id, pv) +
     '<div class="tabs"><button id="ts" class="' + (subsTab ? 'on' : '') + '">التسليمات (' + SUBLIST.length + ')</button><button id="tq" class="' + (tab === 'q' ? 'on' : '') + '">الأسئلة</button>' +
     '<button id="tg" class="' + (tab === 'g' ? 'on' : '') + '">الإعدادات والمجموعات</button></div><div id="pane"></div>';
   shell('exams', h);
   $('bk').onclick = () => T('/exams');
-  $('cp').onclick = () => { $('lk').select(); try { document.execCommand('copy'); $('cp').textContent = 'تم النسخ'; } catch (e) {} };
+  $('rn').onclick = async () => { const n = prompt('اسم الامتحان', pv.title); if (!n) return; try { await tapi('renameExam', id, n); await loadExam(id, true); route(); } catch (e) { alert(e.message); } };
+  bindSendBox(id);
   $('ts').onclick = () => T('/exam/' + id); $('tq').onclick = () => T('/exam/' + id + '/q'); $('tg').onclick = () => T('/exam/' + id + '/g');
   if (tab === 'q') drawQuestions(id);
   else if (tab === 'g') drawSettings(id);
@@ -510,6 +538,7 @@ function drawSub(id, sid) {
     '<button class="ghost" id="pv"' + (i === 0 ? ' disabled' : '') + '>السابق</button><button class="ghost" id="nx"' + (i === list.length - 1 ? ' disabled' : '') + '>التالي</button></div>' +
     '<div class="card"><b>' + esc(s.name) + '</b> <span class="tag ' + s.status + '">' + (STAT[s.status] || s.status) + '</span> ' + subTags(s) +
     '<div class="muted">الاختياري: ' + fr(s.mcqScore, s.mcqTotal) + '</div>';
+  if (CUR.pv.sessions.length) h += '<label for="mg">مجموعة هذا الطالب</label><select id="mg"><option value="">بدون مجموعة</option>' + CUR.pv.sessions.map(x => '<option' + (x.name === s.group ? ' selected' : '') + '>' + esc(x.name) + '</option>').join('') + '</select>';
   essayQ.forEach((q, k) => {
     const g = s.grades[k] || { score: 0, feedback: s.status === 'ungraded' ? 'لم يُصحح آليًا بعد' : '' };
     h += '<div style="margin-top:12px"><div class="q">' + esc(q.q) + '</div><div class="muted">النموذجية: ' + esc(q.model) + '</div><div class="ans">' + esc(s.essayAnswers[k] || '(لا إجابة)') + '</div>' +
@@ -519,6 +548,7 @@ function drawSub(id, sid) {
     '<button class="ghost" id="sv">حفظ</button><button id="pb">حفظ ونشر' + (i < list.length - 1 ? ' ثم التالي' : '') + '</button></div><div id="em" class="err"></div></div>';
   $('pane').innerHTML = h;
   $('bl').onclick = () => T('/exam/' + id);
+  if ($('mg')) $('mg').onchange = async e => { const v = e.target.value; try { await tapi('setSubGroup', s.id, v); s.group = v; drawSub(id, sid); } catch (er) { $('em').textContent = er.message; } };
   if (i > 0) $('pv').onclick = () => T(nav(-1));
   if (i < list.length - 1) $('nx').onclick = () => T(nav(1));
   const save = pub => async () => {
